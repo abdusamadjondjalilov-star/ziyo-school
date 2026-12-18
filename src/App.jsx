@@ -510,7 +510,9 @@ flex-shrink: 0;
 border-right: 1px solid rgba(255, 255, 255, 0.08);
 position: sticky;
 top: 0;
+align-self: flex-start;
 height: 100dvh;
+min-height: 100vh;
 overflow-y: auto;
 }
 .nav-item {
