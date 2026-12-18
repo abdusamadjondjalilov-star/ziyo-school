@@ -464,7 +464,7 @@ const STYLES = `
   line-height: 1.5;
   }
 
-.app-root { min-height: 100dvh; width: 100%; background: var(--bg); color: var(--text); overflow-x: hidden; }
+.app-root { min-height: 100dvh; width: 100%; background: var(--bg); color: var(--text); overflow-x: clip; }
 
 /* Login */
 .login-page {
