@@ -1156,6 +1156,16 @@ setAnnForm({ title: "", body: "", audience: "Barchaga" });
 addAudit(currentUser, `E’lon yubordi: ${annForm.title}`, "blue");
 showToastMsg("E’lon yuborildi!");
 };
+  const handleDeleteAnnouncement = (id) => {
+  if (!window.confirm("E’lonni o‘chirishni tasdiqlaysizmi?")) return;
+
+  setAnnouncements((prev) =>
+    prev.filter((item) => item.id !== id)
+  );
+
+  addAudit(currentUser, "E’lon o‘chirildi", "red");
+  showToastMsg("E’lon muvaffaqiyatli o‘chirildi!");
+};
 
 // 5-bosqich (Menejer) amallari
 const handleAddExpense = (e) => {
@@ -1824,16 +1834,41 @@ const renderAnnouncementsPage = () => (
         </form>
       </div>
     )}
-    <div className="card">
-      <div className="card-header"><div className="card-title">E’lonlar ({announcements.length})</div></div>
-      {announcements.map((a) => (
-        <div className="list-item" key={a.id}>
-          <div><b>{a.title}</b><div style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 2 }}>{a.body}</div><div style={{ fontSize: 11.5, color: "var(--text-muted)", marginTop: 4 }}>{a.author} • {a.date}</div></div>
-          <span className="badge badge-blue">{a.audience}</span>
-        </div>
-      ))}
+    
+<div className="card">
+  <div className="card-header">
+    <div className="card-title">
+      E’lonlar ({announcements.length})
     </div>
-  </>
+  </div>
+
+  {announcements.map((a) => (
+    <div className="list-item" key={a.id}>
+      <div style={{ flex: 1 }}>
+        <b>{a.title}</b>
+        <div style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 2 }}>
+          {a.body}
+        </div>
+        <div style={{ fontSize: 11.5, color: "var(--text-muted)", marginTop: 4 }}>
+          {a.author} • {a.date}
+        </div>
+      </div>
+
+      <span className="badge badge-blue">{a.audience}</span>
+
+      <button
+        className="btn btn-danger"
+        onClick={() => handleDeleteAnnouncement(a.id)}
+        style={{ marginLeft: 10 }}
+      >
+        🗑️ O‘chirish
+      </button>
+    </div>
+  ))}
+</div>
+</>
+);
+
 );
 
 // 3-bosqich (O'qituvchi) bo'limlari
